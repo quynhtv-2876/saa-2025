@@ -42,6 +42,9 @@ interface TranslationStrings {
   navRules: string;
   rootFurtherContent: string;
   rootFurtherQuote: string;
+  awardsTitle: string;
+  awardQtyLabel: string;
+  awardPrizeLabel: string;
 }
 
 export const translations: Record<Locale, TranslationStrings> = {
@@ -75,6 +78,9 @@ export const translations: Record<Locale, TranslationStrings> = {
     rootFurtherContent:
       'Root Further - Bám rễ vươn xa, là chủ đề của Sun Annual Awards 2025. Đây là sự kiện thường niên vinh danh những cá nhân và tập thể xuất sắc nhất của Sun*, những người đã không ngừng nỗ lực, sáng tạo và cống hiến trong suốt một năm qua. Với tinh thần "Root Further", chúng ta cùng nhau bám rễ sâu vào những giá trị cốt lõi, để từ đó vươn xa hơn, mạnh mẽ hơn trên hành trình phía trước.',
     rootFurtherQuote: '"Root Further - Deeply rooted, reaching beyond"',
+    awardsTitle: 'Hệ thống giải thưởng SAA 2025',
+    awardQtyLabel: 'Số lượng giải thưởng:',
+    awardPrizeLabel: 'Giá trị giải thưởng:',
   },
   en: {
     heroDesc1: 'Start your journey with SAA 2025.',
@@ -106,6 +112,9 @@ export const translations: Record<Locale, TranslationStrings> = {
     rootFurtherContent:
       'Root Further - Deeply rooted, reaching beyond, is the theme of Sun Annual Awards 2025. This is the annual event honoring the most outstanding individuals and teams of Sun*, those who have continuously strived, innovated and dedicated themselves throughout the past year. With the spirit of "Root Further", we together root deeply in core values, to reach further and stronger on the journey ahead.',
     rootFurtherQuote: '"Root Further - Deeply rooted, reaching beyond"',
+    awardsTitle: 'SAA 2025 Award System',
+    awardQtyLabel: 'Number of awards:',
+    awardPrizeLabel: 'Prize value:',
   },
   ja: {
     heroDesc1: 'SAA 2025の旅を始めましょう。',
@@ -137,6 +146,9 @@ export const translations: Record<Locale, TranslationStrings> = {
     rootFurtherContent:
       'Root Further - 深く根を張り、遠くへ届く、はSun Annual Awards 2025のテーマです。これは、過去一年間を通じて絶え間なく努力し、革新し、献身してきたSun*の最も優秀な個人とチームを称える年次イベントです。「Root Further」の精神で、私たちは共にコアバリューに深く根を張り、前方の旅でさらに遠く、より強く到達します。',
     rootFurtherQuote: '"Root Further - Deeply rooted, reaching beyond"',
+    awardsTitle: 'SAA 2025 受賞システム',
+    awardQtyLabel: '受賞数:',
+    awardPrizeLabel: '賞金額:',
   },
 };
 
