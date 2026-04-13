@@ -1,0 +1,97 @@
+erDiagram
+    auth_users {
+        UUID id PK
+        TEXT email
+        JSONB raw_user_meta_data
+    }
+
+    departments {
+        BIGSERIAL id PK
+        TEXT name UK
+        TEXT slug UK
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+        TIMESTAMPTZ deleted_at
+    }
+
+    profiles {
+        UUID id PK "FK auth.users.id"
+        TEXT full_name
+        TEXT avatar_url
+        BIGINT department_id FK
+        TEXT role "member | admin"
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+        TIMESTAMPTZ deleted_at
+    }
+
+    hashtags {
+        BIGSERIAL id PK
+        TEXT name UK
+        TEXT slug UK
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ deleted_at
+    }
+
+    kudos {
+        BIGSERIAL id PK
+        UUID sender_id FK
+        TEXT content
+        TEXT category "general | idol_gio_tre | ..."
+        TEXT visibility "public | anonymous"
+        BOOLEAN is_highlighted
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+        TIMESTAMPTZ deleted_at
+    }
+
+    kudo_recipients {
+        BIGSERIAL id PK
+        BIGINT kudo_id FK
+        UUID recipient_id FK
+        TIMESTAMPTZ created_at
+    }
+
+    kudo_hashtags {
+        BIGSERIAL id PK
+        BIGINT kudo_id FK
+        BIGINT hashtag_id FK
+        TIMESTAMPTZ created_at
+    }
+
+    kudo_likes {
+        BIGSERIAL id PK
+        BIGINT kudo_id FK
+        UUID user_id FK
+        TIMESTAMPTZ created_at
+    }
+
+    secret_box_rewards {
+        BIGSERIAL id PK
+        TEXT name
+        TEXT description
+        TEXT image_url
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ deleted_at
+    }
+
+    secret_boxes {
+        BIGSERIAL id PK
+        UUID user_id FK
+        BIGINT reward_id FK
+        TIMESTAMPTZ opened_at "NULL = unopened"
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+
+    auth_users ||--o| profiles : "creates"
+    departments ||--o{ profiles : "has members"
+    profiles ||--o{ kudos : "sends"
+    profiles ||--o{ kudo_recipients : "receives"
+    profiles ||--o{ kudo_likes : "likes"
+    profiles ||--o{ secret_boxes : "owns"
+    kudos ||--o{ kudo_recipients : "has recipients"
+    kudos ||--o{ kudo_hashtags : "tagged with"
+    kudos ||--o{ kudo_likes : "liked by"
+    hashtags ||--o{ kudo_hashtags : "applied to"
+    secret_box_rewards ||--o{ secret_boxes : "rewards"

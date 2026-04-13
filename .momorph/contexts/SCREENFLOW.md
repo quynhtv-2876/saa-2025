@@ -42,6 +42,24 @@ Hệ thống giải (/awards)
   ├─> [C.6] "MVP" sidebar link → scroll to D.6 section
   ├─> [D1] Sun*Kudos "Chi tiết" button → `/kudos`
   └─> [Footer] Footer links → `/home`, `/awards`, `/kudos`, Tiêu chuẩn chung
+
+Sun* Kudos - Live Board (/kudos)
+  ├─> [H.1] Logo → `/home`
+  ├─> [H.2] "About SAA 2025" nav link → `/home`
+  ├─> [H.3] "Award Information" nav link → `/awards`
+  ├─> [H.4] "Sun* Kudos" nav link → `/kudos` (active)
+  ├─> [K.1] Input bar "Hôm nay, bạn muốn gửi lời cảm ơn..." → Write Kudo dialog (overlay)
+  ├─> [K.2] Search bar "Tìm kiếm profile Sunner" → Search Sunner profiles
+  ├─> [K.3] Highlight card "Xem chi tiết" → Kudo detail
+  ├─> [K.4] Highlight card "Copy Link" → Copies link to clipboard
+  ├─> [K.5] "Mở quà" button → Secret Box dialog (overlay)
+  ├─> [K.6] Spotlight Board user click → User profile
+  ├─> [K.7] Kudo post avatar click → User profile
+  ├─> [K.8] Kudo post heart → Like/unlike kudo
+  ├─> [K.9] Kudo post "Copy Link" → Copies link to clipboard
+  ├─> [K.10] Hashtag dropdown filter → Filters kudos by hashtag
+  ├─> [K.11] Phòng ban dropdown filter → Filters kudos by department
+  └─> [Footer] Footer links → `/home`, `/awards`, `/kudos`, Tiêu chuẩn chung
 ```
 
 ## Screens
@@ -177,6 +195,73 @@ Hệ thống giải (/awards)
 | H.3 | Click "Award Information" | `/awards` | Active link on this page |
 | H.4 | Click "Sun* Kudos" | `/kudos` | Full page navigation |
 | (URL) | Hash anchor `/awards#top-talent` | Scroll to D.1 | Auto-scroll on page load |
+| Footer | Click | `/home`, `/awards`, `/kudos`, Tiêu chuẩn chung | Same targets as header navigation |
+| (middleware) | Not authenticated | Redirect to `/login` | Server-side auth guard |
+
+---
+
+### 4. Sun* Kudos - Live Board
+
+| Property | Value |
+| ---------- | ----- |
+| Route | `/kudos` |
+| MoMorph IDs | Screen: `MaZUn5xHXZ` |
+| Role | Live board for sending and viewing Kudos (recognition and appreciation) |
+| Auth Required | Yes (redirects to `/login` if not authenticated) |
+
+#### Sections
+
+| # | Section | Description |
+| --- | ------- | ----------- |
+| 1 | Hero banner | "Hệ thống ghi nhận và cảm ơn" heading with KUDOS logo |
+| 2 | Input bar | "Hôm nay, bạn muốn gửi lời cảm ơn..." placeholder; opens Write Kudo dialog on click |
+| 3 | Search bar | "Tìm kiếm profile Sunner" placeholder; triggers Sunner profile search |
+| 4 | Highlight Kudos carousel | 5 Kudo cards, paginated with left/right arrows |
+| 5 | Spotlight Board | Word cloud/diagram of Kudo recipients with total count ("388 KUDOS") |
+| 6 | All Kudos feed | List of kudo posts (scrollable feed) |
+| 7 | Right sidebar | Stats: Kudos received/sent, hearts, Secret Box opened/unopened; "Mở quà" button; "10 SUNNER NHẬN QUÀ MỚI NHẤT" list |
+| 8 | Filter controls | Hashtag dropdown, Phòng ban (department) dropdown |
+| 9 | Header | Sun* Kudos nav link is active |
+| 10 | Footer | Standard footer |
+
+#### Elements
+
+| Ref | Element | Type | Interaction |
+| ----- | ------- | ---- | ----------- |
+| H.1–H.7 | Header (same as Homepage) | Clickable | Nav links, bell, language, avatar; "Sun* Kudos" is active |
+| K.1 | Input bar "Hôm nay, bạn muốn gửi lời cảm ơn..." | Clickable | Opens Write Kudo dialog (overlay) |
+| K.2 | Search bar "Tìm kiếm profile Sunner" | Input | Searches Sunner profiles |
+| K.3 | Highlight card "Xem chi tiết" | Link | Opens Kudo detail view |
+| K.4 | Highlight card "Copy Link" | Button | Copies Kudo link to clipboard |
+| K.5 | "Mở quà" button (right sidebar) | Button | Opens Secret Box dialog (overlay) |
+| K.6 | Spotlight Board user | Clickable | Opens user profile |
+| K.7 | Kudo post avatar | Clickable | Opens user profile |
+| K.8 | Kudo post heart icon | Button | Like/unlike the kudo post |
+| K.9 | Kudo post "Copy Link" | Button | Copies Kudo link to clipboard |
+| K.10 | Hashtag dropdown | Select | Filters kudos feed by hashtag |
+| K.11 | Phòng ban dropdown | Select | Filters kudos feed by department |
+| K.12 | Highlight carousel arrows | Button | Paginate through highlight Kudo cards |
+| Footer | Footer links | Clickable | Same as header: About SAA, Award Information, Sun*Kudos, Tiêu chuẩn chung |
+
+#### Navigation Edges
+
+| From | Trigger | Target | Notes |
+| ------ | ------- | ------ | ----- |
+| Homepage Hero.2 | Click "ABOUT KUDOS" | `/kudos` | Full page navigation from Homepage |
+| Homepage Kudos.1 | Click "Chi tiết" | `/kudos` | Full page navigation from Homepage |
+| Awards D1 | Click "Chi tiết" | `/kudos` | Full page navigation from Awards |
+| K.1 | Click input bar | Write Kudo dialog (overlay) | Overlay on current page |
+| K.2 | Type + submit | Search results | Searches Sunner profiles |
+| K.3 | Click "Xem chi tiết" | Kudo detail | Opens detail view for highlighted Kudo |
+| K.4 | Click "Copy Link" | Clipboard | Copies link, no navigation |
+| K.5 | Click "Mở quà" | Secret Box dialog (overlay) | Overlay on current page |
+| K.6 | Click user in Spotlight Board | User profile | Opens the clicked user's profile |
+| K.7 | Click avatar on Kudo post | User profile | Opens the post author's profile |
+| K.8 | Click heart | Like/unlike (in-place) | Toggles like state, no navigation |
+| K.9 | Click "Copy Link" on Kudo post | Clipboard | Copies link, no navigation |
+| H.2 | Click "About SAA" | `/home` | Full page navigation |
+| H.3 | Click "Awards" | `/awards` | Full page navigation |
+| H.4 | Click "Sun*Kudos" | `/kudos` | Active link on this page |
 | Footer | Click | `/home`, `/awards`, `/kudos`, Tiêu chuẩn chung | Same targets as header navigation |
 | (middleware) | Not authenticated | Redirect to `/login` | Server-side auth guard |
 

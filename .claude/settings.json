@@ -9,7 +9,9 @@
       "Bash(node -e \"const m = require\\('@opennextjs/cloudflare'\\); console.log\\(typeof m.initOpenNextCloudflareForDev\\)\")",
       "Bash(python3 -c ':*)",
       "Bash(wc -l .momorph/specs/zFYDgyj_pD-HeThongGiai/*.md)",
-      "Bash(python3 -c \" import json, sys data = json.loads\\(sys.stdin.read\\(\\)\\) items = json.loads\\(data[0]['text']\\)['design_items'] for item in items: if item.get\\('id'\\): no = item.get\\('no',''\\) name = item.get\\('name',''\\) kind = item.get\\('specs',{}\\).get\\('kind',''\\) desc_short = \\(item.get\\('specs',{}\\).get\\('description',''\\) or ''\\)[:120].replace\\('\\\\n',' '\\) print\\(f'{no:8s} | {name:40s} | {kind:12s} | {desc_short}'\\) \")"
+      "Bash(python3 -c \" import json, sys data = json.loads\\(sys.stdin.read\\(\\)\\) items = json.loads\\(data[0]['text']\\)['design_items'] for item in items: if item.get\\('id'\\): no = item.get\\('no',''\\) name = item.get\\('name',''\\) kind = item.get\\('specs',{}\\).get\\('kind',''\\) desc_short = \\(item.get\\('specs',{}\\).get\\('description',''\\) or ''\\)[:120].replace\\('\\\\n',' '\\) print\\(f'{no:8s} | {name:40s} | {kind:12s} | {desc_short}'\\) \")",
+      "Bash(python3 -c \"import json,sys; data=json.loads\\(sys.stdin.read\\(\\)\\); items=json.loads\\(data[0]['text']\\)['design_items']; print\\(f'Total items: {len\\(items\\)}'\\)\")",
+      "Bash(ls -la .momorph/contexts/DATABASE_*.md .momorph/contexts/DATABASE_*.mmd .momorph/contexts/database-schema.sql)"
     ]
   }
 }

@@ -45,6 +45,25 @@ interface TranslationStrings {
   awardsTitle: string;
   awardQtyLabel: string;
   awardPrizeLabel: string;
+  // Kudos page
+  kudosHeroTitle: string;
+  kudosHeroSubtitle: string;
+  kudosInputPlaceholder: string;
+  kudosSearchPlaceholder: string;
+  highlightTitle: string;
+  spotlightTitle: string;
+  allKudosTitle: string;
+  statsKudosReceived: string;
+  statsKudosSent: string;
+  statsHeartsReceived: string;
+  statsSecretBoxOpened: string;
+  statsSecretBoxPending: string;
+  openSecretBox: string;
+  recentGiftsTitle: string;
+  copyLink: string;
+  viewDetail: string;
+  hashtagFilter: string;
+  departmentFilter: string;
 }
 
 export const translations: Record<Locale, TranslationStrings> = {
@@ -81,6 +100,24 @@ export const translations: Record<Locale, TranslationStrings> = {
     awardsTitle: 'Hệ thống giải thưởng SAA 2025',
     awardQtyLabel: 'Số lượng giải thưởng:',
     awardPrizeLabel: 'Giá trị giải thưởng:',
+    kudosHeroTitle: 'SUN* KUDOS',
+    kudosHeroSubtitle: 'Hệ thống ghi nhận và cảm ơn',
+    kudosInputPlaceholder: 'Gửi lời cảm ơn đến đồng nghiệp...',
+    kudosSearchPlaceholder: 'Tìm kiếm kudos...',
+    highlightTitle: 'HIGHLIGHT KUDOS',
+    spotlightTitle: 'SPOTLIGHT BOARD',
+    allKudosTitle: 'ALL KUDOS',
+    statsKudosReceived: 'Kudos nhận được',
+    statsKudosSent: 'Kudos đã gửi',
+    statsHeartsReceived: 'Hearts nhận được',
+    statsSecretBoxOpened: 'Secret Box đã mở',
+    statsSecretBoxPending: 'Secret Box chờ mở',
+    openSecretBox: 'Mở Secret Box',
+    recentGiftsTitle: '10 SUNNER NHẬN QUÀ MỚI NHẤT',
+    copyLink: 'Copy Link',
+    viewDetail: 'Xem chi tiết',
+    hashtagFilter: 'Hashtag',
+    departmentFilter: 'Phòng ban',
   },
   en: {
     heroDesc1: 'Start your journey with SAA 2025.',
@@ -115,6 +152,24 @@ export const translations: Record<Locale, TranslationStrings> = {
     awardsTitle: 'SAA 2025 Award System',
     awardQtyLabel: 'Number of awards:',
     awardPrizeLabel: 'Prize value:',
+    kudosHeroTitle: 'SUN* KUDOS',
+    kudosHeroSubtitle: 'Recognition & Appreciation System',
+    kudosInputPlaceholder: 'Send appreciation to a colleague...',
+    kudosSearchPlaceholder: 'Search kudos...',
+    highlightTitle: 'HIGHLIGHT KUDOS',
+    spotlightTitle: 'SPOTLIGHT BOARD',
+    allKudosTitle: 'ALL KUDOS',
+    statsKudosReceived: 'Kudos Received',
+    statsKudosSent: 'Kudos Sent',
+    statsHeartsReceived: 'Hearts Received',
+    statsSecretBoxOpened: 'Secret Box Opened',
+    statsSecretBoxPending: 'Secret Box Pending',
+    openSecretBox: 'Open Secret Box',
+    recentGiftsTitle: '10 LATEST GIFT RECIPIENTS',
+    copyLink: 'Copy Link',
+    viewDetail: 'View Detail',
+    hashtagFilter: 'Hashtag',
+    departmentFilter: 'Department',
   },
   ja: {
     heroDesc1: 'SAA 2025の旅を始めましょう。',
@@ -149,6 +204,24 @@ export const translations: Record<Locale, TranslationStrings> = {
     awardsTitle: 'SAA 2025 受賞システム',
     awardQtyLabel: '受賞数:',
     awardPrizeLabel: '賞金額:',
+    kudosHeroTitle: 'SUN* KUDOS',
+    kudosHeroSubtitle: '感謝と認識のシステム',
+    kudosInputPlaceholder: '同僚に感謝を送る...',
+    kudosSearchPlaceholder: 'Kudosを検索...',
+    highlightTitle: 'HIGHLIGHT KUDOS',
+    spotlightTitle: 'SPOTLIGHT BOARD',
+    allKudosTitle: 'ALL KUDOS',
+    statsKudosReceived: '受け取ったKudos',
+    statsKudosSent: '送ったKudos',
+    statsHeartsReceived: '受け取ったハート',
+    statsSecretBoxOpened: '開封済みSecret Box',
+    statsSecretBoxPending: '未開封Secret Box',
+    openSecretBox: 'Secret Boxを開く',
+    recentGiftsTitle: '最新のギフト受取者10名',
+    copyLink: 'リンクをコピー',
+    viewDetail: '詳細を見る',
+    hashtagFilter: 'ハッシュタグ',
+    departmentFilter: '部署',
   },
 };
 
