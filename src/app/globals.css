@@ -1,26 +1,49 @@
 @import "tailwindcss";
 
 :root {
-	--background: #ffffff;
-	--foreground: #171717;
+  /* Existing tokens */
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* Login screen — Colors */
+  --color-bg-dark: #00101A;
+  --color-header-bg: rgba(11, 15, 18, 0.8);
+  --color-btn-login: #FFEA9E;
+  --color-btn-login-hover: #FFE07A;
+  --color-btn-login-active: #FFD54F;
+  --color-text-white: #FFFFFF;
+  --color-text-dark: #00101A;
+  --color-divider: #2E3940;
+  --color-error: #EF4444;
+
+  /* Login screen — Shadows */
+  --shadow-btn-hover: 0 2px 8px rgba(255, 234, 158, 0.3);
+
+  /* Login screen — Spacing */
+  --spacing-page-x: 144px;
+  --spacing-page-x-tablet: 60px;
+  --spacing-page-x-mobile: 20px;
+  --spacing-footer-x: 90px;
 }
 
 @theme inline {
-	--color-background: var(--background);
-	--color-foreground: var(--foreground);
-	--font-sans: var(--font-geist-sans);
-	--font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-montserrat: var(--font-montserrat);
+  --font-montserrat-alt: var(--font-montserrat-alt);
 }
 
 @media (prefers-color-scheme: dark) {
-	:root {
-		--background: #0a0a0a;
-		--foreground: #ededed;
-	}
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
 }
 
 body {
-	background: var(--background);
-	color: var(--foreground);
-	font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-montserrat), Arial, Helvetica, sans-serif;
 }

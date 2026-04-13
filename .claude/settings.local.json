@@ -9,7 +9,18 @@
       "mcp__momorph__list_design_items",
       "mcp__momorph__get_frame_node_tree",
       "mcp__momorph__list_frames",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "mcp__momorph__get_project_overview",
+      "mcp__momorph__list_frame_sets",
+      "Bash(command -v momorph)",
+      "Bash(momorph whoami:*)",
+      "Bash(git -C /home/thai.van.quynh@sun-asterisk.com/quynhtv/workspace/agentic-coding-hands-on remote -v)",
+      "Bash(cat /home/thai.van.quynh@sun-asterisk.com/quynhtv/workspace/agentic-coding-hands-on/supabase/seeds/common/*.sql)",
+      "Bash(cat /home/thai.van.quynh@sun-asterisk.com/quynhtv/workspace/agentic-coding-hands-on/supabase/seeds/dev/*.sql)",
+      "Bash(wc -l /home/thai.van.quynh@sun-asterisk.com/quynhtv/workspace/agentic-coding-hands-on/supabase/seeds/common/* /home/thai.van.quynh@sun-asterisk.com/quynhtv/workspace/agentic-coding-hands-on/supabase/seeds/dev/*)",
+      "mcp__momorph__get_media_file",
+      "Bash(convert public/assets/login/key-visual-bg.jpg -quality 75 -resize 1920x1080 /tmp/key-visual-compressed.jpg)",
+      "Bash(mv /tmp/key-visual-compressed.jpg public/assets/login/key-visual-bg.jpg)"
     ]
   },
   "enabledMcpjsonServers": [
