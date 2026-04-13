@@ -2,7 +2,11 @@
   "permissions": {
     "allow": [
       "Bash(yarn build:*)",
-      "Bash(npx next:*)"
+      "Bash(npx next:*)",
+      "Bash(wait)",
+      "Bash(convert public/assets/home/hero-bg.png -quality 75 -resize 1920x /tmp/hero-bg-compressed.jpg)",
+      "Bash(mv /tmp/hero-bg-compressed.jpg public/assets/home/hero-bg.jpg)",
+      "Bash(node -e \"const m = require\\('@opennextjs/cloudflare'\\); console.log\\(typeof m.initOpenNextCloudflareForDev\\)\")"
     ]
   }
 }

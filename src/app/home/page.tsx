@@ -1,5 +1,14 @@
+import type { Metadata } from 'next';
+import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/libs/supabase/server';
+import { getLocale } from '@/i18n/translations';
+import { HomepageClient } from './client';
+
+export const metadata: Metadata = {
+  title: 'Trang chủ | SAA 2025',
+  description: 'Sun Annual Awards 2025 - Root Further',
+};
 
 export default async function HomePage() {
   const supabase = await createClient();
@@ -11,25 +20,20 @@ export default async function HomePage() {
     redirect('/login');
   }
 
-  const handleSignOut = async () => {
-    'use server';
-    const supabase = await createClient();
-    await supabase.auth.signOut();
-    redirect('/login');
-  };
+  const cookieStore = await cookies();
+  const locale = getLocale(cookieStore.get('locale')?.value);
+
+  const avatarUrl = user.user_metadata?.avatar_url as string | undefined;
+  const name = (user.user_metadata?.full_name ?? user.user_metadata?.name ?? user.email?.split('@')[0]) as string | undefined;
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-[var(--color-bg-dark)] font-[family-name:var(--font-montserrat)] text-white">
-      <h1 className="text-3xl font-bold">Welcome to SAA 2025</h1>
-      <p className="text-lg opacity-70">{user.email}</p>
-      <form action={handleSignOut}>
-        <button
-          type="submit"
-          className="rounded-lg bg-[var(--color-btn-login)] px-6 py-3 font-semibold text-[var(--color-text-dark)] transition-colors hover:bg-[var(--color-btn-login-hover)]"
-        >
-          Sign Out
-        </button>
-      </form>
-    </div>
+    <HomepageClient
+      initialLocale={locale}
+      user={{
+        email: user.email ?? '',
+        avatarUrl,
+        name,
+      }}
+    />
   );
 }
