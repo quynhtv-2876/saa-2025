@@ -64,6 +64,23 @@ interface TranslationStrings {
   viewDetail: string;
   hashtagFilter: string;
   departmentFilter: string;
+  // Write Kudo dialog
+  writeKudoTitle: string;
+  writeKudoRecipientLabel: string;
+  writeKudoSearchPlaceholder: string;
+  writeKudoEditorPlaceholder: string;
+  writeKudoEditorHint: string;
+  writeKudoHashtagLabel: string;
+  writeKudoAddHashtag: string;
+  writeKudoMaxHashtags: string;
+  writeKudoImageLabel: string;
+  writeKudoAddImage: string;
+  writeKudoMaxImages: string;
+  writeKudoAnonymous: string;
+  writeKudoCancel: string;
+  writeKudoSubmit: string;
+  writeKudoSubmitting: string;
+  writeKudoSuccess: string;
 }
 
 export const translations: Record<Locale, TranslationStrings> = {
@@ -118,6 +135,22 @@ export const translations: Record<Locale, TranslationStrings> = {
     viewDetail: 'Xem chi tiết',
     hashtagFilter: 'Hashtag',
     departmentFilter: 'Phòng ban',
+    writeKudoTitle: 'Gửi lời cám ơn và ghi nhận đến đồng đội',
+    writeKudoRecipientLabel: 'Người nhận',
+    writeKudoSearchPlaceholder: 'Tìm kiếm',
+    writeKudoEditorPlaceholder: 'Hãy gửi gắm lời cám ơn và ghi nhận đến đồng đội tại đây nhé!',
+    writeKudoEditorHint: 'Bạn có thể "@ + tên" để nhắc tới đồng nghiệp khác',
+    writeKudoHashtagLabel: 'Hashtag',
+    writeKudoAddHashtag: '+ Hashtag',
+    writeKudoMaxHashtags: 'Tối đa 5',
+    writeKudoImageLabel: 'Image',
+    writeKudoAddImage: '+ Image',
+    writeKudoMaxImages: 'Tối đa 5',
+    writeKudoAnonymous: 'Gửi lời cám ơn và ghi nhận ẩn danh',
+    writeKudoCancel: 'Hủy',
+    writeKudoSubmit: 'Gửi',
+    writeKudoSubmitting: 'Đang gửi...',
+    writeKudoSuccess: 'Gửi lời cám ơn thành công!',
   },
   en: {
     heroDesc1: 'Start your journey with SAA 2025.',
@@ -170,6 +203,22 @@ export const translations: Record<Locale, TranslationStrings> = {
     viewDetail: 'View Detail',
     hashtagFilter: 'Hashtag',
     departmentFilter: 'Department',
+    writeKudoTitle: 'Send appreciation and recognition to your teammate',
+    writeKudoRecipientLabel: 'Recipient',
+    writeKudoSearchPlaceholder: 'Search',
+    writeKudoEditorPlaceholder: 'Write your appreciation and recognition message here!',
+    writeKudoEditorHint: 'You can type "@ + name" to mention a colleague',
+    writeKudoHashtagLabel: 'Hashtag',
+    writeKudoAddHashtag: '+ Hashtag',
+    writeKudoMaxHashtags: 'Max 5',
+    writeKudoImageLabel: 'Image',
+    writeKudoAddImage: '+ Image',
+    writeKudoMaxImages: 'Max 5',
+    writeKudoAnonymous: 'Send appreciation and recognition anonymously',
+    writeKudoCancel: 'Cancel',
+    writeKudoSubmit: 'Send',
+    writeKudoSubmitting: 'Sending...',
+    writeKudoSuccess: 'Appreciation sent successfully!',
   },
   ja: {
     heroDesc1: 'SAA 2025の旅を始めましょう。',
@@ -222,6 +271,22 @@ export const translations: Record<Locale, TranslationStrings> = {
     viewDetail: '詳細を見る',
     hashtagFilter: 'ハッシュタグ',
     departmentFilter: '部署',
+    writeKudoTitle: 'チームメイトに感謝と認識を送る',
+    writeKudoRecipientLabel: '受取人',
+    writeKudoSearchPlaceholder: '検索',
+    writeKudoEditorPlaceholder: 'ここに感謝と認識のメッセージを書いてください！',
+    writeKudoEditorHint: '「@ + 名前」で同僚にメンションできます',
+    writeKudoHashtagLabel: 'ハッシュタグ',
+    writeKudoAddHashtag: '+ ハッシュタグ',
+    writeKudoMaxHashtags: '最大5個',
+    writeKudoImageLabel: '画像',
+    writeKudoAddImage: '+ 画像',
+    writeKudoMaxImages: '最大5枚',
+    writeKudoAnonymous: '匿名で感謝と認識を送る',
+    writeKudoCancel: 'キャンセル',
+    writeKudoSubmit: '送信',
+    writeKudoSubmitting: '送信中...',
+    writeKudoSuccess: '感謝の送信に成功しました！',
   },
 };
 

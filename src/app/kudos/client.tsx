@@ -11,6 +11,7 @@ import { HighlightKudos } from '@/components/kudos/HighlightKudos';
 import { SpotlightBoard } from '@/components/kudos/SpotlightBoard';
 import { KudosFeed } from '@/components/kudos/KudosFeed';
 import { KudosSidebar } from '@/components/kudos/KudosSidebar';
+import { WriteKudoDialog } from '@/components/kudos/WriteKudoDialog';
 import {
   MOCK_KUDOS,
   MOCK_HIGHLIGHTED_KUDOS,
@@ -34,6 +35,7 @@ interface KudosPageClientProps {
 
 export function KudosPageClient({ initialLocale, user }: KudosPageClientProps) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
+  const [isWriteKudoOpen, setIsWriteKudoOpen] = useState(false);
   const t = translations[locale];
 
   const footerNavLinks = [
@@ -62,6 +64,7 @@ export function KudosPageClient({ initialLocale, user }: KudosPageClientProps) {
         subtitle={t.kudosHeroSubtitle}
         inputPlaceholder={t.kudosInputPlaceholder}
         searchPlaceholder={t.kudosSearchPlaceholder}
+        onInputClick={() => setIsWriteKudoOpen(true)}
       />
 
       {/* Highlight Kudos */}
@@ -121,6 +124,13 @@ export function KudosPageClient({ initialLocale, user }: KudosPageClientProps) {
 
       {/* Mobile bottom nav */}
       <BottomNav />
+
+      {/* Write Kudo Dialog */}
+      <WriteKudoDialog
+        isOpen={isWriteKudoOpen}
+        onClose={() => setIsWriteKudoOpen(false)}
+        translations={t}
+      />
     </div>
   );
 }

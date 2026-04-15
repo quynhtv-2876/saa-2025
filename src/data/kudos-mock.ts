@@ -166,6 +166,21 @@ export const MOCK_USER_STATS: UserStats = {
 };
 
 // ---- Hashtags ----
+export interface HashtagOption {
+  id: number;
+  name: string;
+  slug: string;
+}
+
+export const MOCK_HASHTAGS_LIST: HashtagOption[] = [
+  { id: 1, name: 'Dedicated', slug: 'dedicated' },
+  { id: 2, name: 'Inspiring', slug: 'inspiring' },
+  { id: 3, name: 'Creative', slug: 'creative' },
+  { id: 4, name: 'Supportive', slug: 'supportive' },
+  { id: 5, name: 'Leadership', slug: 'leadership' },
+  { id: 6, name: 'Teamwork', slug: 'teamwork' },
+];
+
 export const MOCK_HASHTAGS = [
   'Dedicated',
   'Inspiring',
@@ -226,3 +241,24 @@ export const MOCK_SPOTLIGHT_NAMES = [
 ];
 
 export const MOCK_TOTAL_KUDOS_COUNT = 388;
+
+// ---- Mock profiles for recipient search ----
+export interface MockProfile {
+  id: string;
+  fullName: string;
+  department: string;
+  avatarUrl: string;
+}
+
+export const MOCK_PROFILES: MockProfile[] = [
+  { id: '1', fullName: 'Nguyen Van A', department: 'Product', avatarUrl: avatar('nguyen-a') },
+  { id: '2', fullName: 'Tran Thi B', department: 'Engineering', avatarUrl: avatar('tran-b') },
+  { id: '3', fullName: 'Le Minh C', department: 'Design', avatarUrl: avatar('le-c') },
+  { id: '4', fullName: 'Pham Duc D', department: 'QA', avatarUrl: avatar('pham-d') },
+  { id: '5', fullName: 'Hoang E', department: 'HR', avatarUrl: avatar('hoang-e') },
+  { id: '6', fullName: 'Vu Thi F', department: 'Marketing', avatarUrl: avatar('vu-f') },
+  { id: '7', fullName: 'Do Van G', department: 'Engineering', avatarUrl: avatar('do-g') },
+  { id: '8', fullName: 'Bui H', department: 'Engineering', avatarUrl: avatar('bui-h') },
+  { id: '9', fullName: 'Ngo I', department: 'Engineering', avatarUrl: avatar('ngo-i') },
+  { id: '10', fullName: 'Dang K', department: 'Sales', avatarUrl: avatar('dang-k') },
+];

@@ -5,11 +5,13 @@ export function KudosHero({
   subtitle,
   inputPlaceholder,
   searchPlaceholder,
+  onInputClick,
 }: {
   title: string;
   subtitle: string;
   inputPlaceholder: string;
   searchPlaceholder: string;
+  onInputClick?: () => void;
 }) {
   return (
     <section className="relative flex flex-col items-center gap-6 px-[var(--spacing-page-x-mobile)] pb-12 pt-28 md:px-[var(--spacing-page-x-tablet)] md:pb-16 md:pt-32 lg:px-[var(--spacing-page-x)] lg:pb-20 lg:pt-36">
@@ -38,7 +40,7 @@ export function KudosHero({
       </div>
 
       {/* Input bar */}
-      <button className="relative z-[1] flex w-full max-w-[600px] items-center gap-3 rounded-full bg-white/[0.08] px-5 py-3.5 text-left transition-colors hover:bg-white/[0.12]">
+      <button onClick={onInputClick} className="relative z-[1] flex w-full max-w-[600px] items-center gap-3 rounded-full bg-white/[0.08] px-5 py-3.5 text-left transition-colors hover:bg-white/[0.12]">
         <svg
           width="20"
           height="20"

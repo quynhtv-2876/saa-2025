@@ -60,6 +60,17 @@ Sun* Kudos - Live Board (/kudos)
   ├─> [K.10] Hashtag dropdown filter → Filters kudos by hashtag
   ├─> [K.11] Phòng ban dropdown filter → Filters kudos by department
   └─> [Footer] Footer links → `/home`, `/awards`, `/kudos`, Tiêu chuẩn chung
+
+Viết Kudo Dialog (overlay on /kudos)
+  ├─> [WK.2] Người nhận (Recipient) → Search dropdown select
+  ├─> [WK.3] Danh hiệu (Title) → Text input
+  ├─> [WK.4] Rich text toolbar → Bold, Italic, Strikethrough, List, Link, Quote
+  ├─> [WK.5] Kudo message textarea → @mention support
+  ├─> [WK.6] Hashtag field → Chip-based, max 5
+  ├─> [WK.7] Image upload → Optional, max 5 images
+  ├─> [WK.8] Anonymous checkbox → Toggle anonymous sending
+  ├─> [WK.9] "Hủy" button → Close dialog → Kudos Live Board
+  └─> [WK.10] "Gửi" button → Submit form → Close dialog → New kudo in feed
 ```
 
 ## Screens
@@ -264,6 +275,42 @@ Sun* Kudos - Live Board (/kudos)
 | H.4 | Click "Sun*Kudos" | `/kudos` | Active link on this page |
 | Footer | Click | `/home`, `/awards`, `/kudos`, Tiêu chuẩn chung | Same targets as header navigation |
 | (middleware) | Not authenticated | Redirect to `/login` | Server-side auth guard |
+
+---
+
+### 5. Viết Kudo (Write Kudo Dialog)
+
+| Property | Value |
+|----------|-------|
+| Route | overlay/modal on `/kudos` (no separate route) |
+| MoMorph IDs | Screen: `ihQ26W78P2` |
+| Role | Modal dialog for composing and sending a Kudo (recognition/appreciation message) |
+| Auth Required | Yes (parent page requires auth) |
+| Type | Modal dialog (overlay on Kudos Live Board) |
+
+#### Elements
+
+| Ref | Element | Type | Interaction |
+|-----|---------|------|-------------|
+| WK.1 | Dialog title "Gửi lời cám ơn và ghi nhận đến đồng đội" | Static | Non-interactive |
+| WK.2 | Người nhận (Recipient) | Search dropdown | Required; search and select recipient |
+| WK.3 | Danh hiệu (Title/label for recipient) | Text input | Text input for recipient title/label |
+| WK.4 | Rich text editor toolbar | Toolbar | Bold, Italic, Strikethrough, List, Link, Quote formatting options |
+| WK.5 | Kudo message textarea | Textarea | Required; supports @mention |
+| WK.6 | Hashtag field | Chip input | Required; max 5 hashtags, chip-based |
+| WK.7 | Image upload | File input | Optional; max 5 images with thumbnails + delete |
+| WK.8 | Anonymous checkbox "Gửi lời cám ơn và ghi nhận ẩn danh" | Checkbox | Toggles anonymous sending |
+| WK.9 | "Hủy" button | Button | Closes dialog without submitting |
+| WK.10 | "Gửi" button | Button | Submits form; disabled if required fields are empty |
+
+#### Navigation Edges
+
+| From | Trigger | Target | Notes |
+|------|---------|--------|-------|
+| Kudos K.1 | Click input bar | Write Kudo dialog (this overlay) | Opens modal overlay on `/kudos` |
+| WK.9 | Click "Hủy" | Close dialog → Kudos Live Board | Returns to `/kudos` page |
+| (close) | Click close button / outside overlay | Close dialog → Kudos Live Board | Returns to `/kudos` page |
+| WK.10 | Click "Gửi" (success) | Close dialog → Kudos Live Board | New kudo appears in feed after submission |
 
 ---
 

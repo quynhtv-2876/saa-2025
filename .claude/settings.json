@@ -11,7 +11,13 @@
       "Bash(wc -l .momorph/specs/zFYDgyj_pD-HeThongGiai/*.md)",
       "Bash(python3 -c \" import json, sys data = json.loads\\(sys.stdin.read\\(\\)\\) items = json.loads\\(data[0]['text']\\)['design_items'] for item in items: if item.get\\('id'\\): no = item.get\\('no',''\\) name = item.get\\('name',''\\) kind = item.get\\('specs',{}\\).get\\('kind',''\\) desc_short = \\(item.get\\('specs',{}\\).get\\('description',''\\) or ''\\)[:120].replace\\('\\\\n',' '\\) print\\(f'{no:8s} | {name:40s} | {kind:12s} | {desc_short}'\\) \")",
       "Bash(python3 -c \"import json,sys; data=json.loads\\(sys.stdin.read\\(\\)\\); items=json.loads\\(data[0]['text']\\)['design_items']; print\\(f'Total items: {len\\(items\\)}'\\)\")",
-      "Bash(ls -la .momorph/contexts/DATABASE_*.md .momorph/contexts/DATABASE_*.mmd .momorph/contexts/database-schema.sql)"
+      "Bash(ls -la .momorph/contexts/DATABASE_*.md .momorph/contexts/DATABASE_*.mmd .momorph/contexts/database-schema.sql)",
+      "Bash(python3 -m json.tool)",
+      "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -c \"SELECT * FROM hashtags;\")",
+      "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -c \"SELECT id, full_name, avatar_url FROM profiles LIMIT 5;\")",
+      "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -c \"SELECT id, email, raw_user_meta_data->>'full_name' as name FROM auth.users LIMIT 5;\")",
+      "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -f /home/thai.van.quynh@sun-asterisk.com/quynhtv/workspace/agentic-coding-hands-on/supabase/seed.sql)",
+      "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -c \"SELECT p.id, p.full_name, d.name as dept FROM profiles p LEFT JOIN departments d ON d.id = p.department_id LIMIT 5;\")"
     ]
   }
 }
