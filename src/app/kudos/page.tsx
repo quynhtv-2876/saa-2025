@@ -3,6 +3,15 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/libs/supabase/server';
 import { getLocale, translations } from '@/i18n/translations';
+import {
+  fetchKudos,
+  fetchUserStats,
+  fetchHashtagNames,
+  fetchDepartmentNames,
+  fetchRecentGiftRecipients,
+  fetchTotalKudosCount,
+  fetchSpotlightNames,
+} from '@/libs/kudos/fetch-kudos';
 import { KudosPageClient } from './client';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -28,6 +37,17 @@ export default async function KudosPage() {
   const avatarUrl = user.user_metadata?.avatar_url as string | undefined;
   const name = (user.user_metadata?.full_name ?? user.user_metadata?.name ?? user.email?.split('@')[0]) as string | undefined;
 
+  const [kudos, userStats, hashtags, departments, recentGiftRecipients, totalKudosCount, spotlightNames] =
+    await Promise.all([
+      fetchKudos(),
+      fetchUserStats(),
+      fetchHashtagNames(),
+      fetchDepartmentNames(),
+      fetchRecentGiftRecipients(),
+      fetchTotalKudosCount(),
+      fetchSpotlightNames(),
+    ]);
+
   return (
     <KudosPageClient
       initialLocale={locale}
@@ -36,6 +56,13 @@ export default async function KudosPage() {
         avatarUrl,
         name,
       }}
+      kudos={kudos}
+      userStats={userStats}
+      hashtags={hashtags}
+      departments={departments}
+      recentGiftRecipients={recentGiftRecipients}
+      totalKudosCount={totalKudosCount}
+      spotlightNames={spotlightNames}
     />
   );
 }

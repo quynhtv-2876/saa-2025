@@ -13,6 +13,7 @@ export interface KudoPost {
   likeCount: number;
   isLiked: boolean;
   isHighlighted: boolean;
+  visibility: 'public' | 'anonymous';
   createdAt: string;
 }
 
@@ -48,6 +49,7 @@ export const MOCK_KUDOS: KudoPost[] = [
     likeCount: 24,
     isLiked: false,
     isHighlighted: true,
+    visibility: 'public',
     createdAt: '2025-12-20T10:30:00Z',
   },
   {
@@ -62,6 +64,7 @@ export const MOCK_KUDOS: KudoPost[] = [
     likeCount: 42,
     isLiked: true,
     isHighlighted: true,
+    visibility: 'public',
     createdAt: '2025-12-19T14:00:00Z',
   },
   {
@@ -76,6 +79,7 @@ export const MOCK_KUDOS: KudoPost[] = [
     likeCount: 18,
     isLiked: false,
     isHighlighted: true,
+    visibility: 'public',
     createdAt: '2025-12-18T09:15:00Z',
   },
   {
@@ -93,6 +97,7 @@ export const MOCK_KUDOS: KudoPost[] = [
     likeCount: 56,
     isLiked: true,
     isHighlighted: true,
+    visibility: 'public',
     createdAt: '2025-12-17T16:45:00Z',
   },
   {
@@ -107,6 +112,7 @@ export const MOCK_KUDOS: KudoPost[] = [
     likeCount: 31,
     isLiked: false,
     isHighlighted: true,
+    visibility: 'public',
     createdAt: '2025-12-16T11:00:00Z',
   },
   {
@@ -121,6 +127,7 @@ export const MOCK_KUDOS: KudoPost[] = [
     likeCount: 15,
     isLiked: false,
     isHighlighted: false,
+    visibility: 'public',
     createdAt: '2025-12-15T08:30:00Z',
   },
   {
@@ -135,6 +142,7 @@ export const MOCK_KUDOS: KudoPost[] = [
     likeCount: 28,
     isLiked: true,
     isHighlighted: false,
+    visibility: 'public',
     createdAt: '2025-12-14T15:20:00Z',
   },
   {
@@ -149,6 +157,7 @@ export const MOCK_KUDOS: KudoPost[] = [
     likeCount: 37,
     isLiked: false,
     isHighlighted: false,
+    visibility: 'public',
     createdAt: '2025-12-13T12:00:00Z',
   },
 ];

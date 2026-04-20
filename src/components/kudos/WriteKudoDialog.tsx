@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { useRouter } from 'next/navigation';
 import { RecipientSearch, type ProfileResult } from './RecipientSearch';
 import { KudoEditor } from './KudoEditor';
 import { HashtagSelector } from './HashtagSelector';
@@ -36,6 +37,7 @@ export function WriteKudoDialog({
   onClose,
   translations: t,
 }: WriteKudoDialogProps) {
+  const router = useRouter();
   const [recipient, setRecipient] = useState<ProfileResult | null>(null);
   const [content, setContent] = useState('');
   const [hashtags, setHashtags] = useState<HashtagOption[]>([]);
@@ -101,13 +103,26 @@ export function WriteKudoDialog({
     setIsSubmitting(true);
     setError(null);
 
+    // Strip HTML tags from Tiptap output — save plain text to DB
+    const plainContent = content
+      .replace(/<\/p>\s*<p>/gi, '\n\n')
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<[^>]*>/g, '')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .trim();
+
     try {
       const res = await fetch('/api/kudos', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           recipientId: recipient?.id,
-          content,
+          content: plainContent,
           hashtags: selectedHashtags.map((h) => h.id),
           visibility: isAnonymous ? 'anonymous' : 'public',
         }),
@@ -119,12 +134,13 @@ export function WriteKudoDialog({
       }
 
       onClose();
+      router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong');
     } finally {
       setIsSubmitting(false);
     }
-  }, [isValid, isSubmitting, recipient, content, selectedHashtags, isAnonymous, onClose]);
+  }, [isValid, isSubmitting, recipient, content, selectedHashtags, isAnonymous, onClose, router]);
 
   if (!isOpen) return null;
 

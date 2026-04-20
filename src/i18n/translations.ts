@@ -112,6 +112,10 @@ export interface TranslationStrings {
   authErrorOauthCancelled: string;
   authErrorNetwork: string;
   authErrorSessionExpired: string;
+  // Widget quick actions
+  widgetWriteKudo: string;
+  widgetBackToTop: string;
+  anonymousSender: string;
 }
 
 export const translations: Record<Locale, TranslationStrings> = {
@@ -208,6 +212,9 @@ export const translations: Record<Locale, TranslationStrings> = {
     authErrorOauthCancelled: 'Đăng nhập đã bị hủy.',
     authErrorNetwork: 'Không thể kết nối. Vui lòng thử lại.',
     authErrorSessionExpired: 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.',
+    widgetWriteKudo: 'Gửi Kudo',
+    widgetBackToTop: 'Về đầu trang',
+    anonymousSender: 'Ẩn danh',
   },
   en: {
     heroDesc1: 'Start your journey with SAA 2025.',
@@ -302,6 +309,9 @@ export const translations: Record<Locale, TranslationStrings> = {
     authErrorOauthCancelled: 'Sign-in was cancelled.',
     authErrorNetwork: 'Unable to connect. Please try again.',
     authErrorSessionExpired: 'Your session has expired. Please sign in again.',
+    widgetWriteKudo: 'Send Kudo',
+    widgetBackToTop: 'Back to top',
+    anonymousSender: 'Anonymous',
   },
   ja: {
     heroDesc1: 'SAA 2025の旅を始めましょう。',
@@ -396,6 +406,9 @@ export const translations: Record<Locale, TranslationStrings> = {
     authErrorOauthCancelled: 'サインインがキャンセルされました。',
     authErrorNetwork: '接続できません。もう一度お試しください。',
     authErrorSessionExpired: 'セッションの有効期限が切れました。もう一度サインインしてください。',
+    widgetWriteKudo: 'Kudoを送る',
+    widgetBackToTop: 'トップへ戻る',
+    anonymousSender: '匿名',
   },
 };
 

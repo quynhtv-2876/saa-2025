@@ -59,3 +59,9 @@ INSERT INTO kudo_hashtags (kudo_id, hashtag_id) VALUES
   (2, 4), (2, 5),
   (3, 3), (3, 1)
 ON CONFLICT DO NOTHING;
+
+-- Sync BIGSERIAL sequences with explicit IDs inserted above
+SELECT setval('kudos_id_seq', COALESCE((SELECT MAX(id) FROM kudos), 0));
+SELECT setval('departments_id_seq', COALESCE((SELECT MAX(id) FROM departments), 0));
+SELECT setval('kudo_recipients_id_seq', COALESCE((SELECT MAX(id) FROM kudo_recipients), 0));
+SELECT setval('kudo_hashtags_id_seq', COALESCE((SELECT MAX(id) FROM kudo_hashtags), 0));

@@ -1,22 +1,51 @@
 'use client';
 
+import { useState, useCallback } from 'react';
 import Image from 'next/image';
 import type { KudoPost } from '@/data/kudos-mock';
+import type { LikeKudoResponse } from '@/types/kudo-api';
 import { useTranslation } from '@/i18n/I18nProvider';
 import { formatTimeAgo } from '@/i18n/format-time';
 
 export function KudoCard({
   kudo,
   copyLinkText,
-  onLikeToggle,
 }: {
   kudo: KudoPost;
   copyLinkText: string;
-  onLikeToggle?: (id: number) => void;
 }) {
   const { locale, t } = useTranslation();
   const recipient = kudo.recipients[0];
   const timeAgo = formatTimeAgo(kudo.createdAt, locale, t.timeJustNow);
+
+  const [isLiked, setIsLiked] = useState(kudo.isLiked);
+  const [likeCount, setLikeCount] = useState(kudo.likeCount);
+  const [isPending, setIsPending] = useState(false);
+
+  const handleLikeToggle = useCallback(async () => {
+    if (isPending) return;
+    const prevLiked = isLiked;
+    const prevCount = likeCount;
+
+    // Optimistic update
+    setIsLiked(!prevLiked);
+    setLikeCount(prevCount + (prevLiked ? -1 : 1));
+    setIsPending(true);
+
+    try {
+      const res = await fetch(`/api/kudos/${kudo.id}/like`, { method: 'POST' });
+      if (!res.ok) throw new Error('Failed to toggle like');
+      const data: LikeKudoResponse = await res.json();
+      setIsLiked(data.liked);
+      setLikeCount(data.likeCount);
+    } catch {
+      // Revert
+      setIsLiked(prevLiked);
+      setLikeCount(prevCount);
+    } finally {
+      setIsPending(false);
+    }
+  }, [isPending, isLiked, likeCount, kudo.id]);
 
   return (
     <article className="flex flex-col gap-4 rounded-xl border border-white/10 bg-white/[0.05] p-5 md:p-6">
@@ -24,21 +53,44 @@ export function KudoCard({
       <div className="flex items-center gap-3">
         {/* Sender */}
         <div className="flex items-center gap-2.5">
-          <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-white/10">
-            <Image
-              src={kudo.sender.avatarUrl}
-              alt={kudo.sender.name}
-              width={40}
-              height={40}
-              className="h-full w-full object-cover"
-            />
-          </div>
+          {kudo.visibility === 'anonymous' ? (
+            <div
+              aria-label={t.anonymousSender}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="text-white/60"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="8" r="4" />
+                <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+              </svg>
+            </div>
+          ) : (
+            <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-white/10">
+              <Image
+                src={kudo.sender.avatarUrl}
+                alt={kudo.sender.name}
+                width={40}
+                height={40}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          )}
           <div className="min-w-0">
             <p className="truncate font-[family-name:var(--font-montserrat)] text-sm font-semibold text-white">
-              {kudo.sender.name}
+              {kudo.visibility === 'anonymous' ? t.anonymousSender : kudo.sender.name}
             </p>
             <p className="truncate font-[family-name:var(--font-montserrat)] text-xs font-normal text-white/50">
-              {kudo.sender.department}
+              {kudo.visibility === 'anonymous' ? '' : kudo.sender.department}
             </p>
           </div>
         </div>
@@ -118,25 +170,27 @@ export function KudoCard({
       {/* Actions: heart + copy link */}
       <div className="flex items-center gap-4 border-t border-white/10 pt-3">
         <button
-          onClick={() => onLikeToggle?.(kudo.id)}
-          className="flex items-center gap-1.5 transition-colors"
-          aria-label={kudo.isLiked ? t.ariaUnlike : t.ariaLike}
+          onClick={handleLikeToggle}
+          disabled={isPending}
+          className="flex items-center gap-1.5 transition-colors disabled:opacity-60"
+          aria-label={isLiked ? t.ariaUnlike : t.ariaLike}
+          aria-pressed={isLiked}
         >
           <svg
             width="18"
             height="18"
             viewBox="0 0 24 24"
-            fill={kudo.isLiked ? '#EF4444' : 'none'}
-            stroke={kudo.isLiked ? '#EF4444' : 'currentColor'}
+            fill={isLiked ? '#EF4444' : 'none'}
+            stroke={isLiked ? '#EF4444' : 'currentColor'}
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={kudo.isLiked ? '' : 'text-white/60'}
+            className={isLiked ? '' : 'text-white/60'}
           >
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
           </svg>
           <span className="font-[family-name:var(--font-montserrat)] text-sm font-medium text-white/60">
-            {kudo.likeCount}
+            {likeCount}
           </span>
         </button>
 

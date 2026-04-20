@@ -19,10 +19,15 @@
       "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -f /home/thai.van.quynh@sun-asterisk.com/quynhtv/workspace/agentic-coding-hands-on/supabase/seed.sql)",
       "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -c \"SELECT p.id, p.full_name, d.name as dept FROM profiles p LEFT JOIN departments d ON d.id = p.department_id LIMIT 5;\")",
       "Bash(grep -E \"['\\\\\"]\\([A-Za-z]{2,}|Chọn|Gửi|Hủy|Chi|Người\\)\")",
-      "Bash(node -e ' *)"
+      "Bash(node -e ' *)",
+      "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -c \"SELECT setval\\('kudos_id_seq', COALESCE\\(\\(SELECT MAX\\(id\\) FROM kudos\\), 0\\)\\); SELECT setval\\('departments_id_seq', COALESCE\\(\\(SELECT MAX\\(id\\) FROM departments\\), 0\\)\\); SELECT setval\\('kudo_recipients_id_seq', COALESCE\\(\\(SELECT MAX\\(id\\) FROM kudo_recipients\\), 0\\)\\); SELECT setval\\('kudo_hashtags_id_seq', COALESCE\\(\\(SELECT MAX\\(id\\) FROM kudo_hashtags\\), 0\\)\\);\")",
+      "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -c \"SELECT 'kudos' as table, last_value FROM kudos_id_seq UNION ALL SELECT 'departments', last_value FROM departments_id_seq UNION ALL SELECT 'kudo_recipients', last_value FROM kudo_recipients_id_seq UNION ALL SELECT 'kudo_hashtags', last_value FROM kudo_hashtags_id_seq;\")",
+      "Bash(grep -oE '\"name\":\"[^\"]*\"[^}]{0,10}\"nameTrans\":\"[^\"]*\"' /home/thai.van.quynh@sun-asterisk.com/.claude/projects/-home-thai-van-quynh-sun-asterisk-com-quynhtv-workspace-agentic-coding-hands-on/583ccb0e-ea60-4866-ba0b-2e34c941ef5c/tool-results/mcp-momorph-list_design_items-1776671218666.txt)",
+      "Bash(python3 -c ' *)"
     ],
     "additionalDirectories": [
-      "/home/thai.van.quynh@sun-asterisk.com/quynhtv/workspace/agentic-coding-hands-on/.momorph/specs"
+      "/home/thai.van.quynh@sun-asterisk.com/quynhtv/workspace/agentic-coding-hands-on/.momorph/specs",
+      "/home/thai.van.quynh@sun-asterisk.com/quynhtv/workspace/agentic-coding-hands-on/src/app/api/kudos/[id]"
     ]
   }
 }

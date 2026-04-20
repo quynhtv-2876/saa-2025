@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { AuthHeaderNav } from '@/components/home/AuthHeaderNav';
@@ -12,16 +13,7 @@ import { SpotlightBoard } from '@/components/kudos/SpotlightBoard';
 import { KudosFeed } from '@/components/kudos/KudosFeed';
 import { KudosSidebar } from '@/components/kudos/KudosSidebar';
 import { WriteKudoDialog } from '@/components/kudos/WriteKudoDialog';
-import {
-  MOCK_KUDOS,
-  MOCK_HIGHLIGHTED_KUDOS,
-  MOCK_USER_STATS,
-  MOCK_HASHTAGS,
-  MOCK_DEPARTMENTS,
-  MOCK_RECENT_GIFT_RECIPIENTS,
-  MOCK_SPOTLIGHT_NAMES,
-  MOCK_TOTAL_KUDOS_COUNT,
-} from '@/data/kudos-mock';
+import type { KudoPost, UserStats, RecentGiftRecipient } from '@/data/kudos-mock';
 import { getTranslation, type Locale } from '@/i18n/translations';
 import { I18nProvider } from '@/i18n/I18nProvider';
 
@@ -32,12 +24,48 @@ interface KudosPageClientProps {
     avatarUrl?: string;
     name?: string;
   };
+  kudos: KudoPost[];
+  userStats: UserStats;
+  hashtags: string[];
+  departments: string[];
+  recentGiftRecipients: RecentGiftRecipient[];
+  totalKudosCount: number;
+  spotlightNames: string[];
 }
 
-export function KudosPageClient({ initialLocale, user }: KudosPageClientProps) {
+export function KudosPageClient({
+  initialLocale,
+  user,
+  kudos,
+  userStats,
+  hashtags,
+  departments,
+  recentGiftRecipients,
+  totalKudosCount,
+  spotlightNames,
+}: KudosPageClientProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const [isWriteKudoOpen, setIsWriteKudoOpen] = useState(false);
   const t = getTranslation(locale);
+
+  // Auto-open dialog when navigated with ?write=1 (from WidgetButton on other pages)
+  useEffect(() => {
+    if (searchParams.get('write') === '1') {
+      setIsWriteKudoOpen(true);
+      router.replace('/kudos');
+    }
+  }, [searchParams, router]);
+
+  // Listen to custom event from WidgetButton on same page
+  useEffect(() => {
+    function handleOpen() { setIsWriteKudoOpen(true); }
+    window.addEventListener('saa:open-write-kudo', handleOpen);
+    return () => window.removeEventListener('saa:open-write-kudo', handleOpen);
+  }, []);
+
+  const highlightedKudos = kudos.filter((k) => k.isHighlighted);
 
   const footerNavLinks = [
     { label: t.navAboutSAA, href: '/home' },
@@ -68,21 +96,23 @@ export function KudosPageClient({ initialLocale, user }: KudosPageClientProps) {
       />
 
       {/* Highlight Kudos */}
-      <HighlightKudos
-        title={t.highlightTitle}
-        kudos={MOCK_HIGHLIGHTED_KUDOS}
-        hashtags={MOCK_HASHTAGS}
-        departments={MOCK_DEPARTMENTS}
-        hashtagLabel={t.hashtagFilter}
-        departmentLabel={t.departmentFilter}
-        copyLinkText={t.copyLink}
-      />
+      {highlightedKudos.length > 0 && (
+        <HighlightKudos
+          title={t.highlightTitle}
+          kudos={highlightedKudos}
+          hashtags={hashtags}
+          departments={departments}
+          hashtagLabel={t.hashtagFilter}
+          departmentLabel={t.departmentFilter}
+          copyLinkText={t.copyLink}
+        />
+      )}
 
       {/* Spotlight Board */}
       <SpotlightBoard
         title={t.spotlightTitle}
-        totalCount={MOCK_TOTAL_KUDOS_COUNT}
-        names={MOCK_SPOTLIGHT_NAMES}
+        totalCount={totalKudosCount}
+        names={spotlightNames}
       />
 
       {/* Feed + Sidebar */}
@@ -91,14 +121,14 @@ export function KudosPageClient({ initialLocale, user }: KudosPageClientProps) {
         <div className="min-w-0 flex-1">
           <KudosFeed
             title={t.allKudosTitle}
-            kudos={MOCK_KUDOS}
+            kudos={kudos}
             copyLinkText={t.copyLink}
           />
         </div>
 
         {/* Sidebar (right) */}
         <KudosSidebar
-          stats={MOCK_USER_STATS}
+          stats={userStats}
           statsLabels={{
             kudosReceived: t.statsKudosReceived,
             kudosSent: t.statsKudosSent,
@@ -108,7 +138,7 @@ export function KudosPageClient({ initialLocale, user }: KudosPageClientProps) {
           }}
           openSecretBoxText={t.openSecretBox}
           recentGiftsTitle={t.recentGiftsTitle}
-          recentRecipients={MOCK_RECENT_GIFT_RECIPIENTS}
+          recentRecipients={recentGiftRecipients}
         />
       </div>
 
