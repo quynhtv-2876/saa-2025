@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { LoginPageClient } from './client';
-import { getLocale } from '@/i18n/translations';
+import { getLocale, translations } from '@/i18n/translations';
 
-export const metadata: Metadata = {
-  title: 'Đăng nhập | SAA 2025',
-  description: 'Đăng nhập vào Sun Annual Awards 2025',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const cookieStore = await cookies();
+  const locale = getLocale(cookieStore.get('locale')?.value);
+  const t = translations[locale];
+  return { title: t.metaTitleLogin, description: t.metaDescription };
+}
 
 export default async function LoginPage({
   searchParams,

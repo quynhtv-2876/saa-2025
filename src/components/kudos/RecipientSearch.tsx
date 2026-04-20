@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { MOCK_PROFILES } from '@/data/kudos-mock';
+import { useTranslation } from '@/i18n/I18nProvider';
 
 export interface ProfileResult {
   id: string;
@@ -30,6 +31,7 @@ export function RecipientSearch({
   selected,
   onSelect,
 }: RecipientSearchProps) {
+  const { t } = useTranslation();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<ProfileResult[]>([]);
   const [isOpen, setIsOpen] = useState(false);
@@ -111,7 +113,7 @@ export function RecipientSearch({
             type="button"
             onClick={handleClear}
             className="text-[#999] transition-colors hover:text-white"
-            aria-label="Remove recipient"
+            aria-label={t.ariaRemoveRecipient}
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M18 6 6 18M6 6l12 12" />

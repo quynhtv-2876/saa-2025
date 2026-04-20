@@ -6,11 +6,11 @@ export function Footer({
   navLinks,
   showLogo,
 }: {
-  copyright?: string;
+  copyright: string;
   navLinks?: Array<{ label: string; href: string }>;
   showLogo?: boolean;
 }) {
-  const text = copyright ?? 'Bản quyền thuộc về Sun* \u00A9 2025';
+  const text = copyright;
 
   if (navLinks && navLinks.length > 0) {
     return (

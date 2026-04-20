@@ -22,7 +22,8 @@ import {
   MOCK_SPOTLIGHT_NAMES,
   MOCK_TOTAL_KUDOS_COUNT,
 } from '@/data/kudos-mock';
-import { translations, type Locale } from '@/i18n/translations';
+import { getTranslation, type Locale } from '@/i18n/translations';
+import { I18nProvider } from '@/i18n/I18nProvider';
 
 interface KudosPageClientProps {
   initialLocale: Locale;
@@ -36,7 +37,7 @@ interface KudosPageClientProps {
 export function KudosPageClient({ initialLocale, user }: KudosPageClientProps) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const [isWriteKudoOpen, setIsWriteKudoOpen] = useState(false);
-  const t = translations[locale];
+  const t = getTranslation(locale);
 
   const footerNavLinks = [
     { label: t.navAboutSAA, href: '/home' },
@@ -46,6 +47,7 @@ export function KudosPageClient({ initialLocale, user }: KudosPageClientProps) {
   ];
 
   return (
+    <I18nProvider locale={locale} onLocaleChange={setLocale}>
     <div className="relative min-h-dvh bg-[var(--color-bg-dark)]">
       {/* Header */}
       <Header>
@@ -53,8 +55,6 @@ export function KudosPageClient({ initialLocale, user }: KudosPageClientProps) {
           userAvatarUrl={user.avatarUrl}
           userName={user.name}
           locale={locale}
-          onLocaleChange={setLocale}
-          labels={{ navAboutSAA: t.navAboutSAA, navAwards: t.navAwards, navKudos: t.navKudos }}
         />
       </Header>
 
@@ -132,5 +132,6 @@ export function KudosPageClient({ initialLocale, user }: KudosPageClientProps) {
         translations={t}
       />
     </div>
+    </I18nProvider>
   );
 }

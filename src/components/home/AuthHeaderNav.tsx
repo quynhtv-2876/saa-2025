@@ -5,27 +5,25 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { BellIcon } from '@/components/icons/BellIcon';
 import { LanguageSelector } from '@/components/layout/LanguageSelector';
-import type { Locale } from '@/i18n/translations';
+import type { Locale, TranslationStrings } from '@/i18n/translations';
+import { useTranslation } from '@/i18n/I18nProvider';
 
-const NAV_ITEMS = [
-  { labelKey: 'navAboutSAA' as const, href: '/home' },
-  { labelKey: 'navAwards' as const, href: '/awards' },
-  { labelKey: 'navKudos' as const, href: '/kudos' },
+const NAV_ITEMS: Array<{ labelKey: keyof TranslationStrings; href: string }> = [
+  { labelKey: 'navAboutSAA', href: '/home' },
+  { labelKey: 'navAwards', href: '/awards' },
+  { labelKey: 'navKudos', href: '/kudos' },
 ];
 
 export function AuthHeaderNav({
   userAvatarUrl,
   userName,
   locale,
-  onLocaleChange,
-  labels,
 }: {
   userAvatarUrl?: string;
   userName?: string;
   locale: Locale;
-  onLocaleChange: (locale: Locale) => void;
-  labels: { [key: string]: string };
 }) {
+  const { t } = useTranslation();
   const pathname = usePathname();
 
   const initial = userName
@@ -48,7 +46,7 @@ export function AuthHeaderNav({
                   : 'text-white hover:bg-[var(--color-nav-hover)]'
               }`}
             >
-              {labels[item.labelKey]}
+              {t[item.labelKey]}
               {isActive && (
                 <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[var(--color-nav-active)]" />
               )}
@@ -60,13 +58,13 @@ export function AuthHeaderNav({
       {/* Bell */}
       <button
         className="flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10"
-        aria-label="Notifications"
+        aria-label={t.ariaNotifications}
       >
         <BellIcon className="h-5 w-5" />
       </button>
 
       {/* Language selector */}
-      <LanguageSelector currentLocale={locale} onChange={onLocaleChange} />
+      <LanguageSelector currentLocale={locale} />
 
       {/* User avatar */}
       <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-[var(--color-btn-outline-border)] bg-[var(--color-bg-dark)]">

@@ -4,6 +4,7 @@ import { useState, useCallback } from 'react';
 import { KudoCard } from './KudoCard';
 import { KudosFilters } from './KudosFilters';
 import type { KudoPost } from '@/data/kudos-mock';
+import { useTranslation } from '@/i18n/I18nProvider';
 
 export function HighlightKudos({
   title,
@@ -22,6 +23,7 @@ export function HighlightKudos({
   departmentLabel: string;
   copyLinkText: string;
 }) {
+  const { t } = useTranslation();
   const [currentIndex, setCurrentIndex] = useState(0);
   const total = kudos.length;
 
@@ -55,7 +57,7 @@ export function HighlightKudos({
         {/* Arrow left */}
         <button
           onClick={prev}
-          aria-label="Previous"
+          aria-label={t.ariaPrevious}
           className="absolute -left-3 top-1/2 z-[2] hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[var(--color-bg-dark)] text-white transition-colors hover:bg-white/10 lg:flex"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -71,7 +73,7 @@ export function HighlightKudos({
         {/* Arrow right */}
         <button
           onClick={next}
-          aria-label="Next"
+          aria-label={t.ariaNext}
           className="absolute -right-3 top-1/2 z-[2] hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[var(--color-bg-dark)] text-white transition-colors hover:bg-white/10 lg:flex"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

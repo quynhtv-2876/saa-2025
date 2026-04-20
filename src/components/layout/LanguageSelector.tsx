@@ -9,14 +9,14 @@ import {
   LOCALE_FLAGS,
   type Locale,
 } from '@/i18n/translations';
+import { useTranslation } from '@/i18n/I18nProvider';
 
 export function LanguageSelector({
   currentLocale,
-  onChange,
 }: {
   currentLocale: Locale;
-  onChange: (locale: Locale) => void;
 }) {
+  const { t, setLocale } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -40,8 +40,7 @@ export function LanguageSelector({
   }, []);
 
   const handleSelect = (locale: Locale) => {
-    document.cookie = `locale=${locale}; path=/; max-age=${365 * 24 * 60 * 60}; samesite=lax`;
-    onChange(locale);
+    setLocale(locale);
     setIsOpen(false);
   };
 
@@ -49,7 +48,7 @@ export function LanguageSelector({
     <div ref={ref} className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="Chọn ngôn ngữ"
+        aria-label={t.ariaSelectLanguage}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         className="flex cursor-pointer items-center gap-0.5 rounded px-2 py-1 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:gap-1 md:px-4 md:py-4"

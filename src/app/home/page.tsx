@@ -2,13 +2,15 @@ import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/libs/supabase/server';
-import { getLocale } from '@/i18n/translations';
+import { getLocale, translations } from '@/i18n/translations';
 import { HomepageClient } from './client';
 
-export const metadata: Metadata = {
-  title: 'Trang chủ | SAA 2025',
-  description: 'Sun Annual Awards 2025 - Root Further',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const cookieStore = await cookies();
+  const locale = getLocale(cookieStore.get('locale')?.value);
+  const t = translations[locale];
+  return { title: t.metaTitleHome, description: t.metaDescription };
+}
 
 export default async function HomePage() {
   const supabase = await createClient();

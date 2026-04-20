@@ -2,10 +2,16 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useTranslation } from '@/i18n/I18nProvider';
+import type { TranslationStrings } from '@/i18n/translations';
 
-const NAV_ITEMS = [
+const NAV_ITEMS: Array<{
+  labelKey: keyof TranslationStrings;
+  href: string;
+  icon: React.ReactNode;
+}> = [
   {
-    label: 'SAA 2025',
+    labelKey: 'bottomNavHome',
     href: '/home',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -15,7 +21,7 @@ const NAV_ITEMS = [
     ),
   },
   {
-    label: 'Awards',
+    labelKey: 'bottomNavAwards',
     href: '/awards',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -25,7 +31,7 @@ const NAV_ITEMS = [
     ),
   },
   {
-    label: 'Kudos',
+    labelKey: 'bottomNavKudos',
     href: '/kudos',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -34,7 +40,7 @@ const NAV_ITEMS = [
     ),
   },
   {
-    label: 'Profile',
+    labelKey: 'bottomNavProfile',
     href: '/profile',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -46,6 +52,7 @@ const NAV_ITEMS = [
 ];
 
 export function BottomNav() {
+  const { t } = useTranslation();
   const pathname = usePathname();
 
   return (
@@ -65,7 +72,7 @@ export function BottomNav() {
             <span className={isActive ? 'text-[var(--color-nav-active)]' : 'text-white/50'}>
               {item.icon}
             </span>
-            {item.label}
+            {t[item.labelKey]}
           </Link>
         );
       })}

@@ -7,7 +7,8 @@ import { HeroSection } from '@/components/login/HeroSection';
 import { LoginButton } from '@/components/login/LoginButton';
 import { ErrorToast } from '@/components/login/ErrorToast';
 import { LanguageSelector } from '@/components/layout/LanguageSelector';
-import { translations, type Locale } from '@/i18n/translations';
+import { getTranslation, type Locale } from '@/i18n/translations';
+import { I18nProvider } from '@/i18n/I18nProvider';
 
 export function LoginPageClient({
   initialLocale,
@@ -17,12 +18,13 @@ export function LoginPageClient({
   errorCode?: string;
 }) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
-  const t = translations[locale];
+  const t = getTranslation(locale);
 
   return (
+    <I18nProvider locale={locale} onLocaleChange={setLocale}>
     <div className="relative h-dvh overflow-hidden bg-[var(--color-bg-dark)]">
       <Header>
-        <LanguageSelector currentLocale={locale} onChange={setLocale} />
+        <LanguageSelector currentLocale={locale} />
       </Header>
 
       <HeroSection descLine1={t.heroDesc1} descLine2={t.heroDesc2}>
@@ -35,5 +37,6 @@ export function LoginPageClient({
 
       <ErrorToast errorCode={errorCode} />
     </div>
+    </I18nProvider>
   );
 }

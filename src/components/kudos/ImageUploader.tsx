@@ -2,6 +2,7 @@
 
 import { useRef, useCallback } from 'react';
 import Image from 'next/image';
+import { useTranslation } from '@/i18n/I18nProvider';
 
 interface ImageUploaderProps {
   label: string;
@@ -18,6 +19,7 @@ export function ImageUploader({
   images,
   onChange,
 }: ImageUploaderProps) {
+  const { t } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = useCallback(
@@ -68,7 +70,7 @@ export function ImageUploader({
               type="button"
               onClick={() => handleRemove(index)}
               className="absolute right-0.5 top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-black/60 text-white opacity-0 transition-opacity group-hover:opacity-100"
-              aria-label={`Remove ${file.name}`}
+              aria-label={`${t.ariaRemoveImage}: ${file.name}`}
             >
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                 <path d="M18 6 6 18M6 6l12 12" />

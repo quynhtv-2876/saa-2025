@@ -11,7 +11,8 @@ import { BottomNav } from '@/components/home/BottomNav';
 import { AwardsHero } from '@/components/awards/AwardsHero';
 import { AwardsScrollSpy } from '@/components/awards/AwardsScrollSpy';
 import { AWARDS } from '@/data/awards';
-import { translations, type Locale } from '@/i18n/translations';
+import { getTranslation, type Locale } from '@/i18n/translations';
+import { I18nProvider } from '@/i18n/I18nProvider';
 
 interface AwardsPageClientProps {
   initialLocale: Locale;
@@ -24,7 +25,7 @@ interface AwardsPageClientProps {
 
 export function AwardsPageClient({ initialLocale, user }: AwardsPageClientProps) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
-  const t = translations[locale];
+  const t = getTranslation(locale);
 
   const footerNavLinks = [
     { label: t.navAboutSAA, href: '/home' },
@@ -34,6 +35,7 @@ export function AwardsPageClient({ initialLocale, user }: AwardsPageClientProps)
   ];
 
   return (
+    <I18nProvider locale={locale} onLocaleChange={setLocale}>
     <div className="relative min-h-dvh bg-[var(--color-bg-dark)]">
       {/* Header */}
       <Header>
@@ -41,8 +43,6 @@ export function AwardsPageClient({ initialLocale, user }: AwardsPageClientProps)
           userAvatarUrl={user.avatarUrl}
           userName={user.name}
           locale={locale}
-          onLocaleChange={setLocale}
-          labels={{ navAboutSAA: t.navAboutSAA, navAwards: t.navAwards, navKudos: t.navKudos }}
         />
       </Header>
 
@@ -93,5 +93,6 @@ export function AwardsPageClient({ initialLocale, user }: AwardsPageClientProps)
       {/* Mobile bottom nav */}
       <BottomNav />
     </div>
+    </I18nProvider>
   );
 }

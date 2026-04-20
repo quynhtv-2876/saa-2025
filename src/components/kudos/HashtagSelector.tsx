@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import type { HashtagOption } from '@/data/kudos-mock';
+import { useTranslation } from '@/i18n/I18nProvider';
 
 interface HashtagSelectorProps {
   label: string;
@@ -20,6 +21,7 @@ export function HashtagSelector({
   selected,
   onChange,
 }: HashtagSelectorProps) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -66,7 +68,7 @@ export function HashtagSelector({
               type="button"
               onClick={() => handleRemove(tag.id)}
               className="transition-colors hover:text-white"
-              aria-label={`Remove #${tag.name}`}
+              aria-label={`${t.ariaRemoveHashtag}: #${tag.name}`}
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                 <path d="M18 6 6 18M6 6l12 12" />

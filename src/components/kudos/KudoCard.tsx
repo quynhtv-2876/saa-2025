@@ -1,5 +1,9 @@
+'use client';
+
 import Image from 'next/image';
 import type { KudoPost } from '@/data/kudos-mock';
+import { useTranslation } from '@/i18n/I18nProvider';
+import { formatTimeAgo } from '@/i18n/format-time';
 
 export function KudoCard({
   kudo,
@@ -10,8 +14,9 @@ export function KudoCard({
   copyLinkText: string;
   onLikeToggle?: (id: number) => void;
 }) {
+  const { locale, t } = useTranslation();
   const recipient = kudo.recipients[0];
-  const timeAgo = formatTimeAgo(kudo.createdAt);
+  const timeAgo = formatTimeAgo(kudo.createdAt, locale, t.timeJustNow);
 
   return (
     <article className="flex flex-col gap-4 rounded-xl border border-white/10 bg-white/[0.05] p-5 md:p-6">
@@ -115,7 +120,7 @@ export function KudoCard({
         <button
           onClick={() => onLikeToggle?.(kudo.id)}
           className="flex items-center gap-1.5 transition-colors"
-          aria-label={kudo.isLiked ? 'Unlike' : 'Like'}
+          aria-label={kudo.isLiked ? t.ariaUnlike : t.ariaLike}
         >
           <svg
             width="18"
@@ -159,15 +164,3 @@ export function KudoCard({
   );
 }
 
-function formatTimeAgo(dateStr: string): string {
-  const now = new Date();
-  const date = new Date(dateStr);
-  const diffMs = now.getTime() - date.getTime();
-  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-  if (diffDays < 1) return 'Today';
-  if (diffDays === 1) return '1 day ago';
-  if (diffDays < 30) return `${diffDays} days ago`;
-  const diffMonths = Math.floor(diffDays / 30);
-  if (diffMonths === 1) return '1 month ago';
-  return `${diffMonths} months ago`;
-}

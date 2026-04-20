@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
-import { AUTH_ERROR_MESSAGES, isAuthErrorCode } from '@/types/auth';
+import { AUTH_ERROR_MESSAGE_KEYS, isAuthErrorCode } from '@/types/auth';
+import { useTranslation } from '@/i18n/I18nProvider';
 
 export function ErrorToast({ errorCode }: { errorCode?: string }) {
+  const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
   const [message, setMessage] = useState('');
 
@@ -13,13 +15,13 @@ export function ErrorToast({ errorCode }: { errorCode?: string }) {
 
   useEffect(() => {
     if (errorCode && isAuthErrorCode(errorCode)) {
-      setMessage(AUTH_ERROR_MESSAGES[errorCode]);
+      setMessage(t[AUTH_ERROR_MESSAGE_KEYS[errorCode]]);
       setVisible(true);
 
       const timer = setTimeout(dismiss, 5000);
       return () => clearTimeout(timer);
     }
-  }, [errorCode, dismiss]);
+  }, [errorCode, dismiss, t]);
 
   useEffect(() => {
     if (!visible) return;

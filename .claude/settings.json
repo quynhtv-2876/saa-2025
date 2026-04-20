@@ -17,7 +17,12 @@
       "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -c \"SELECT id, full_name, avatar_url FROM profiles LIMIT 5;\")",
       "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -c \"SELECT id, email, raw_user_meta_data->>'full_name' as name FROM auth.users LIMIT 5;\")",
       "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -f /home/thai.van.quynh@sun-asterisk.com/quynhtv/workspace/agentic-coding-hands-on/supabase/seed.sql)",
-      "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -c \"SELECT p.id, p.full_name, d.name as dept FROM profiles p LEFT JOIN departments d ON d.id = p.department_id LIMIT 5;\")"
+      "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -c \"SELECT p.id, p.full_name, d.name as dept FROM profiles p LEFT JOIN departments d ON d.id = p.department_id LIMIT 5;\")",
+      "Bash(grep -E \"['\\\\\"]\\([A-Za-z]{2,}|Chọn|Gửi|Hủy|Chi|Người\\)\")",
+      "Bash(node -e ' *)"
+    ],
+    "additionalDirectories": [
+      "/home/thai.van.quynh@sun-asterisk.com/quynhtv/workspace/agentic-coding-hands-on/.momorph/specs"
     ]
   }
 }

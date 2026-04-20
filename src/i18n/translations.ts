@@ -9,11 +9,11 @@ export const LOCALE_LABELS: Record<Locale, string> = {
 
 export const LOCALE_FLAGS: Record<Locale, string> = {
   vi: '/assets/login/vn-flag.svg',
-  en: '/assets/login/vn-flag.svg', // placeholder — use same flag for now
-  ja: '/assets/login/vn-flag.svg', // placeholder — use same flag for now
+  en: '/assets/login/gb-flag.svg',
+  ja: '/assets/login/jp-flag.svg',
 };
 
-interface TranslationStrings {
+export interface TranslationStrings {
   heroDesc1: string;
   heroDesc2: string;
   loginBtn: string;
@@ -81,6 +81,37 @@ interface TranslationStrings {
   writeKudoSubmit: string;
   writeKudoSubmitting: string;
   writeKudoSuccess: string;
+  // ARIA labels (icon buttons)
+  ariaLoginGoogle: string;
+  ariaSelectLanguage: string;
+  ariaNotifications: string;
+  ariaQuickActions: string;
+  ariaPrevious: string;
+  ariaNext: string;
+  ariaRemoveRecipient: string;
+  ariaRemoveImage: string;
+  ariaRemoveHashtag: string;
+  ariaLike: string;
+  ariaUnlike: string;
+  // Bottom nav (mobile)
+  bottomNavHome: string;
+  bottomNavAwards: string;
+  bottomNavKudos: string;
+  bottomNavProfile: string;
+  // Relative time (Intl.RelativeTimeFormat fallback already covers values; these are for custom phrasings)
+  timeJustNow: string;
+  // Page metadata
+  metaTitle: string;
+  metaDescription: string;
+  metaTitleLogin: string;
+  metaTitleHome: string;
+  metaTitleAwards: string;
+  metaTitleKudos: string;
+  // Auth error messages
+  authErrorUnauthorized: string;
+  authErrorOauthCancelled: string;
+  authErrorNetwork: string;
+  authErrorSessionExpired: string;
 }
 
 export const translations: Record<Locale, TranslationStrings> = {
@@ -151,6 +182,32 @@ export const translations: Record<Locale, TranslationStrings> = {
     writeKudoSubmit: 'Gửi',
     writeKudoSubmitting: 'Đang gửi...',
     writeKudoSuccess: 'Gửi lời cám ơn thành công!',
+    ariaLoginGoogle: 'Đăng nhập bằng Google',
+    ariaSelectLanguage: 'Chọn ngôn ngữ',
+    ariaNotifications: 'Thông báo',
+    ariaQuickActions: 'Thao tác nhanh',
+    ariaPrevious: 'Trước',
+    ariaNext: 'Tiếp',
+    ariaRemoveRecipient: 'Xóa người nhận',
+    ariaRemoveImage: 'Xóa ảnh',
+    ariaRemoveHashtag: 'Xóa hashtag',
+    ariaLike: 'Thích',
+    ariaUnlike: 'Bỏ thích',
+    bottomNavHome: 'Trang chủ',
+    bottomNavAwards: 'Giải thưởng',
+    bottomNavKudos: 'Kudos',
+    bottomNavProfile: 'Hồ sơ',
+    timeJustNow: 'Vừa xong',
+    metaTitle: 'SAA 2025 - Sun Annual Awards',
+    metaDescription: 'Lễ trao giải thường niên Sun* - Sun Annual Awards 2025',
+    metaTitleLogin: 'Đăng nhập | SAA 2025',
+    metaTitleHome: 'Trang chủ | SAA 2025',
+    metaTitleAwards: 'Hệ thống giải | SAA 2025',
+    metaTitleKudos: 'Sun* Kudos | SAA 2025',
+    authErrorUnauthorized: 'Vui lòng sử dụng email Sun* để đăng nhập.',
+    authErrorOauthCancelled: 'Đăng nhập đã bị hủy.',
+    authErrorNetwork: 'Không thể kết nối. Vui lòng thử lại.',
+    authErrorSessionExpired: 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.',
   },
   en: {
     heroDesc1: 'Start your journey with SAA 2025.',
@@ -219,6 +276,32 @@ export const translations: Record<Locale, TranslationStrings> = {
     writeKudoSubmit: 'Send',
     writeKudoSubmitting: 'Sending...',
     writeKudoSuccess: 'Appreciation sent successfully!',
+    ariaLoginGoogle: 'Sign in with Google',
+    ariaSelectLanguage: 'Select language',
+    ariaNotifications: 'Notifications',
+    ariaQuickActions: 'Quick actions',
+    ariaPrevious: 'Previous',
+    ariaNext: 'Next',
+    ariaRemoveRecipient: 'Remove recipient',
+    ariaRemoveImage: 'Remove image',
+    ariaRemoveHashtag: 'Remove hashtag',
+    ariaLike: 'Like',
+    ariaUnlike: 'Unlike',
+    bottomNavHome: 'Home',
+    bottomNavAwards: 'Awards',
+    bottomNavKudos: 'Kudos',
+    bottomNavProfile: 'Profile',
+    timeJustNow: 'Just now',
+    metaTitle: 'SAA 2025 - Sun Annual Awards',
+    metaDescription: 'Sun* Annual Awards 2025 - Company-wide recognition event',
+    metaTitleLogin: 'Sign In | SAA 2025',
+    metaTitleHome: 'Home | SAA 2025',
+    metaTitleAwards: 'Awards | SAA 2025',
+    metaTitleKudos: 'Sun* Kudos | SAA 2025',
+    authErrorUnauthorized: 'Please use your Sun* email to sign in.',
+    authErrorOauthCancelled: 'Sign-in was cancelled.',
+    authErrorNetwork: 'Unable to connect. Please try again.',
+    authErrorSessionExpired: 'Your session has expired. Please sign in again.',
   },
   ja: {
     heroDesc1: 'SAA 2025の旅を始めましょう。',
@@ -287,6 +370,32 @@ export const translations: Record<Locale, TranslationStrings> = {
     writeKudoSubmit: '送信',
     writeKudoSubmitting: '送信中...',
     writeKudoSuccess: '感謝の送信に成功しました！',
+    ariaLoginGoogle: 'Googleでサインイン',
+    ariaSelectLanguage: '言語を選択',
+    ariaNotifications: '通知',
+    ariaQuickActions: 'クイックアクション',
+    ariaPrevious: '前へ',
+    ariaNext: '次へ',
+    ariaRemoveRecipient: '受取人を削除',
+    ariaRemoveImage: '画像を削除',
+    ariaRemoveHashtag: 'ハッシュタグを削除',
+    ariaLike: 'いいね',
+    ariaUnlike: 'いいね解除',
+    bottomNavHome: 'ホーム',
+    bottomNavAwards: 'アワード',
+    bottomNavKudos: 'Kudos',
+    bottomNavProfile: 'プロフィール',
+    timeJustNow: 'たった今',
+    metaTitle: 'SAA 2025 - Sun Annual Awards',
+    metaDescription: 'Sun* 年次アワード 2025 - 全社表彰イベント',
+    metaTitleLogin: 'サインイン | SAA 2025',
+    metaTitleHome: 'ホーム | SAA 2025',
+    metaTitleAwards: 'アワード | SAA 2025',
+    metaTitleKudos: 'Sun* Kudos | SAA 2025',
+    authErrorUnauthorized: 'Sun*のメールアドレスでサインインしてください。',
+    authErrorOauthCancelled: 'サインインがキャンセルされました。',
+    authErrorNetwork: '接続できません。もう一度お試しください。',
+    authErrorSessionExpired: 'セッションの有効期限が切れました。もう一度サインインしてください。',
   },
 };
 
@@ -295,4 +404,20 @@ export function getLocale(cookieValue?: string): Locale {
     return cookieValue as Locale;
   }
   return 'vi';
+}
+
+export type TranslationKey = keyof TranslationStrings;
+
+export function getTranslation(locale: Locale): TranslationStrings {
+  const base = translations[locale];
+  if (process.env.NODE_ENV !== 'development') return base;
+  return new Proxy(base, {
+    get(target, key: string) {
+      if (!(key in target) || target[key as TranslationKey] === undefined) {
+        console.warn(`[i18n] Missing key "${key}" for locale "${locale}"`);
+        return translations.vi[key as TranslationKey] ?? key;
+      }
+      return target[key as TranslationKey];
+    },
+  }) as TranslationStrings;
 }

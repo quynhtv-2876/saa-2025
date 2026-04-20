@@ -15,7 +15,8 @@ import { SunKudosSection } from '@/components/home/SunKudosSection';
 import { WidgetButton } from '@/components/home/WidgetButton';
 import { BottomNav } from '@/components/home/BottomNav';
 import { AWARDS } from '@/data/awards';
-import { translations, type Locale } from '@/i18n/translations';
+import { getTranslation, type Locale } from '@/i18n/translations';
+import { I18nProvider } from '@/i18n/I18nProvider';
 
 interface HomepageClientProps {
   initialLocale: Locale;
@@ -28,7 +29,7 @@ interface HomepageClientProps {
 
 export function HomepageClient({ initialLocale, user }: HomepageClientProps) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
-  const t = translations[locale];
+  const t = getTranslation(locale);
 
   const footerNavLinks = [
     { label: t.navAboutSAA, href: '/home' },
@@ -38,6 +39,7 @@ export function HomepageClient({ initialLocale, user }: HomepageClientProps) {
   ];
 
   return (
+    <I18nProvider locale={locale} onLocaleChange={setLocale}>
     <div className="relative min-h-dvh bg-[var(--color-bg-dark)]">
       {/* Header */}
       <Header>
@@ -45,8 +47,6 @@ export function HomepageClient({ initialLocale, user }: HomepageClientProps) {
           userAvatarUrl={user.avatarUrl}
           userName={user.name}
           locale={locale}
-          onLocaleChange={setLocale}
-          labels={{ navAboutSAA: t.navAboutSAA, navAwards: t.navAwards, navKudos: t.navKudos }}
         />
       </Header>
 
@@ -116,5 +116,6 @@ export function HomepageClient({ initialLocale, user }: HomepageClientProps) {
       {/* Mobile bottom nav */}
       <BottomNav />
     </div>
+    </I18nProvider>
   );
 }

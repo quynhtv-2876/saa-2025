@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { Montserrat, Montserrat_Alternates } from 'next/font/google';
+import { getServerLocale } from '@/i18n/get-server-locale';
+import { translations } from '@/i18n/translations';
 import './globals.css';
 
 const geistSans = Geist({
@@ -26,18 +28,23 @@ const montserratAlt = Montserrat_Alternates({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: 'SAA 2025 - Sun Annual Awards',
-  description: 'Sun Annual Awards 2025 - Root Further',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getServerLocale();
+  const t = translations[locale];
+  return {
+    title: t.metaTitle,
+    description: t.metaDescription,
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getServerLocale();
   return (
-    <html lang="vi">
+    <html lang={locale}>
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       </head>
