@@ -35,16 +35,19 @@ function DigitTile({ value }: { value: string }) {
 function TimeUnit({
   value,
   label,
+  minDigits = 2,
 }: {
   value: number;
   label: string;
+  minDigits?: number;
 }) {
-  const padded = String(value).padStart(2, '0');
+  const padded = String(value).padStart(minDigits, '0');
   return (
     <div className="flex flex-col items-center gap-2">
       <div className="flex gap-1">
-        <DigitTile value={padded[0]} />
-        <DigitTile value={padded[1]} />
+        {padded.split('').map((digit, i) => (
+          <DigitTile key={i} value={digit} />
+        ))}
       </div>
       <span className="font-[family-name:var(--font-montserrat)] text-[10px] font-semibold uppercase tracking-wider text-white lg:text-xs">
         {label}
@@ -64,8 +67,15 @@ export function Countdown({
 
   useEffect(() => {
     const targetStr = process.env.NEXT_PUBLIC_EVENT_DATETIME;
-    if (!targetStr) return;
+    if (!targetStr) {
+      setMounted(true);
+      return;
+    }
     const target = new Date(targetStr).getTime();
+    if (Number.isNaN(target)) {
+      setMounted(true);
+      return;
+    }
 
     setRemaining(calcRemaining(target));
     setMounted(true);
